@@ -1,0 +1,9 @@
+order_id,customer_id,order_date,status
+101,1,2024-06-01,completed
+102,2,2024-06-02,completed
+103,1,2024-06-05,shipped
+104,3,2024-06-08,completed
+105,4,2024-06-10,pending
+106,5,2024-06-12,completed
+107,2,2024-06-15,cancelled
+108,3,2024-06-18,completed

@@ -1,0 +1,62 @@
+version: 2
+
+models:
+  - name: fact_sales
+    description: "Sales fact table containing completed and shipped order items."
+    columns:
+      - name: item_id
+        description: "Unique identifier for each order item."
+        data_tests:
+          - unique
+          - not_null
+
+      - name: order_id
+        data_tests:
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('dim_customer')
+              field: customer_id
+
+      - name: product_id
+        data_tests:
+          - not_null
+          - relationships:
+              to: ref('stg_products')
+              field: product_id
+
+      - name: status
+        data_tests:
+          - accepted_values:
+              values: ['completed', 'shipped']
+
+      - name: sales_amount
+        data_tests:
+          - not_null
+
+  - name: dim_customer
+    description: "Customer dimension containing SCD Type 2 historical versions."
+    columns:
+      - name: dbt_scd_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: customer_id
+        data_tests:
+          - not_null
+
+      - name: customer_name
+        data_tests:
+          - not_null
+
+      - name: email
+        data_tests:
+          - not_null
+
+      - name: dbt_valid_from
+        data_tests:
+          - not_null
